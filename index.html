@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friends Shooter PWA</title>
+<link rel="manifest" href="manifest.json">
+<style>
+    body {
+        margin: 0;
+        background: #222;
+        color: white;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        touch-action: none;
+    }
+    canvas {
+        display: block;
+        margin: 0 auto;
+        background: url('background.png') repeat-x;
+        background-size: cover;
+    }
+    .controls {
+        position: fixed;
+        bottom: 10px;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        pointer-events: none;
+    }
+    .left-controls, .right-controls {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        pointer-events: auto;
+    }
+    .btn {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.2);
+        border: 2px solid white;
+        color: white;
+        font-size: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        user-select: none;
+    }
+    #installBtn {
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        background: orange;
+        padding: 8px 12px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+<canvas id="gameCanvas" width="800" height="600"></canvas>
+<button id="installBtn" hidden>Install</button>
+<div class="controls">
+    <div class="left-controls">
+        <div id="leftBtn" class="btn">←</div>
+        <div id="rightBtn" class="btn">→</div>
+    </div>
+    <div class="right-controls">
+        <div id="jumpBtn" class="btn">⤒</div>
+        <div id="shootBtn" class="btn">🔥</div>
+    </div>
+</div>
+<script src="game.js"></script>
+<script src="install.js"></script>
+</body>
+</html>
